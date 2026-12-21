@@ -1,0 +1,321 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Pitanga";
+  src: url("Pitanga-Regular.woff2");
+}
+
+body {
+  margin: 0px;
+}
+
+header {
+  margin: 0 auto;
+  padding: 32px 15px 32px 15px;
+  max-width: 744px;
+  justify-content: center;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 220px);
+  gap: 24px;
+  justify-content: center;
+  max-width: 744px;
+  margin: 0 auto;
+  padding: 15px 16px;
+}
+
+.barra-pesquisa {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 708px;
+  margin: 0 auto 24px;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+}
+
+.pesquisa-input {
+  flex: 1;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: #1f2937;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.pesquisa-input::placeholder {
+  color: #6b7280;
+}
+
+.pesquisa-input:focus {
+  border-color: #0038a8;
+}
+
+.pesquisa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 28px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0038a8;
+  background-color: #ffffff;
+  border: 1px solid #0038a8;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  box-sizing: border-box;
+}
+
+.pesquisa-btn:hover {
+  background-color: #0038a8;
+  color: #ffffff;
+}
+
+h1 {
+  color: #0435ac;
+  font-family: "Pitanga";
+  font-weight: normal;
+  letter-spacing: -0.01em;
+  margin: 0px;
+  margin-bottom: 4px;
+}
+
+h3 {
+  font-family: "Pitanga";
+  font-weight: normal;
+  margin: 0px;
+}
+
+p {
+  margin: 0px;
+  font-family: "Pitanga";
+  color: #2d2d2d99;
+}
+
+.faq-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid;
+  border-color: #0435ac;
+  border-radius: 6px;
+  box-shadow: 0 3px 6px #0435ac33;
+  aspect-ratio: 1/1;
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    gap 0.35s ease;
+}
+
+.faq-section p {
+  display: none;
+}
+
+.faq-section svg {
+  width: 2em;
+  height: 2em;
+  flex-shrink: 0; /*Pra impedir que enconha com falta de espaço*/
+  margin: auto;
+}
+
+.faq-section:hover {
+  background-color: #fddbce;
+  cursor: pointer;
+}
+
+.faq-section.active {
+  background-color: #fddbce;
+  grid-column: 1 / -1;
+  order: -2;
+  aspect-ratio: auto;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+}
+
+.faq-section.active p {
+  display: flex;
+  margin-left: auto;
+}
+
+.faq-section.active svg {
+  width: 1.8em;
+  height: 1.8em;
+  flex-shrink: 0; /*Pra impedir que enconha com falta de espaço*/
+  margin: 0;
+}
+
+.faq-close {
+  display: none;
+}
+
+.faq-close.active {
+  display: flex;
+}
+
+.page-article {
+  display: none;
+  height: auto;
+  grid-column: 1 / -1;
+  padding: 20px;
+  border: 1px solid;
+  border-color: #0435ac;
+  border-radius: 6px;
+  box-shadow: 0 3px 6px #0435ac33;
+}
+
+.page-article.active {
+  display: block;
+  order: -1;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+article {
+  font-family: "Pitanga";
+}
+
+article img {
+  max-width: 100% !important;
+  height: auto;
+  border-radius: 6px;
+}
+
+article img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100% !important;
+  height: auto;
+  border-radius: 6px;
+}
+
+details {
+  border: 1px solid;
+  border-color: #2d2d2d99;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 5px;
+  box-shadow: 0 3px 6px #0435ac33;
+}
+
+details:hover {
+  cursor: pointer;
+}
+
+details[open] {
+  cursor: default;
+}
+
+details p {
+  margin: 10px 0px 10px 0px;
+  color: black;
+}
+
+mark.search-mark {
+  background-color: #ffe58f;
+  color: #111827;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+mark.search-mark.mark-active {
+  background-color: #ff4e05;
+  color: #ffffff;
+}
+
+/* Barra flutuante estilo Ctrl + F */
+.search-floating-bar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 280px;
+  max-width: calc(100vw - 40px);
+  padding: 8px 10px 8px 16px;
+  background-color: #202124;
+  color: #f1f3f4;
+  border: 1px solid #3c4043;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: "Pitanga", sans-serif;
+  font-size: 14px;
+}
+
+.search-floating-bar.visible {
+  display: flex;
+}
+
+.search-floating-term {
+  flex: 1;
+  min-width: 40px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f1f3f4;
+}
+
+.search-floating-counter {
+  font-variant-numeric: tabular-nums;
+  color: #e8eaed;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.search-floating-divider {
+  width: 1px;
+  height: 22px;
+  background-color: #5f6368;
+  margin: 0 2px;
+}
+
+.search-floating-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #e8eaed;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.search-floating-btn:hover:not(:disabled) {
+  background-color: #3c4043;
+}
+
+.search-floating-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
